@@ -1,0 +1,83 @@
+{
+    "version": "4.0.0-UAS",
+    "institution": "Universitas Lembah Dempo",
+    "last_updated": "2026-12-18 00:00:00",
+    "bobot_khusus": {
+        "aktif_dtsen": 100,
+        "no_kip": 100,
+        "no_kks": 100,
+        "desil": {"1": 150, "2": 100, "3": 70, "4": 30}
+    },
+    "bobot_prioritas_umum": {
+        "P1": 30, "P2": 25, "P3": 20, "P4": 15, "P5": 10, "P6": 5
+    },
+    "jarak_pusat_kota": {
+        "keterangan": "Kriteria ke-15. Makin jauh dari pusat kota Pagar Alam, makin tinggi prioritas afirmasi wilayah.",
+        "aturan": [
+            {"jarak_lebih_dari": 30, "tier": "P1"},
+            {"jarak_lebih_dari": 20, "tier": "P2"},
+            {"jarak_lebih_dari": 10, "tier": "P3"},
+            {"jarak_minimal": 5, "tier": "P4"},
+            {"tier": "P5"}
+        ]
+    },
+    "struktur_kriteria": {
+        "Aktif DTSEN":       {"dimensi": "C1", "tipe": "khusus", "kunci": "aktif_dtsen"},
+        "Desil DTSEN":       {"dimensi": "C1", "tipe": "desil"},
+        "No. KIP":           {"dimensi": "C1", "tipe": "khusus", "kunci": "no_kip"},
+        "No. KKS":           {"dimensi": "C1", "tipe": "khusus", "kunci": "no_kks"},
+        "Pekerjaan Ortu":    {"dimensi": "C2", "tipe": "tier", "anggota": 2, "tier_set": ["P1","P2","P3","P4","P5","P6"]},
+        "Penghasilan Ortu":  {"dimensi": "C2", "tipe": "tier", "anggota": 2, "tier_set": ["P1","P2","P3","P4","P5"]},
+        "Kepemilikan Rumah": {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4"]},
+        "Sumber Listrik":    {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4"]},
+        "Luas Tanah":        {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4","P5"]},
+        "Luas Bangunan":     {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4","P5"]},
+        "Sumber Air":        {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4"]},
+        "MCK":               {"dimensi": "C3", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3"]},
+        "Prestasi Siswa":    {"dimensi": "C4", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4","P5"]},
+        "Jumlah Tanggungan": {"dimensi": "C4", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4","P5","P6"]},
+        "Jarak Pusat Kota":  {"dimensi": "C4", "tipe": "tier", "anggota": 1, "tier_set": ["P1","P2","P3","P4","P5"]}
+    },
+    "pengali_bobot": {},
+    "dimensi": {
+        "C1": {"nama": "Administrasi & Desil DTSEN", "bobot": 0.35},
+        "C2": {"nama": "Kerentanan Ekonomi Orang Tua", "bobot": 0.25},
+        "C3": {"nama": "Kondisi Fisik Hunian & Sanitasi", "bobot": 0.25},
+        "C4": {"nama": "Beban Tanggungan, Prestasi, & Jarak Wilayah", "bobot": 0.15}
+    },
+    "fuzzy_mf": {
+        "input": {
+            "rendah": {"tipe": "trapmf", "abcd": [0.0, 0.0, 0.25, 0.50]},
+            "sedang": {"tipe": "trimf",  "abc":  [0.25, 0.50, 0.75]},
+            "tinggi": {"tipe": "trapmf", "abcd": [0.50, 0.75, 1.0, 1.0]}
+        },
+        "output": {
+            "sangat_rendah": {"tipe": "trapmf", "abcd": [0.0, 0.0, 0.10, 0.30]},
+            "rendah":        {"tipe": "trimf",  "abc":  [0.10, 0.30, 0.50]},
+            "sedang":        {"tipe": "trimf",  "abc":  [0.30, 0.50, 0.70]},
+            "tinggi":        {"tipe": "trimf",  "abc":  [0.50, 0.70, 0.90]},
+            "sangat_tinggi": {"tipe": "trapmf", "abcd": [0.70, 0.90, 1.0, 1.0]}
+        },
+        "resolusi_universe": 201
+    },
+    "fuzzy_membership": {
+        "sangat_layak_min": 0.75,
+        "layak_min": 0.55,
+        "dipertimbangkan_min": 0.40
+    },
+    "opsi_valid": {
+        "Aktif DTSEN": ["Aktif", "Tidak Aktif"],
+        "Desil DTSEN": ["Desil 1","Desil 2","Desil 3","Desil 4","Desil 5","Desil 6","Desil 7","Desil 8","Desil 9","Desil 10","Tidak Terdaftar"],
+        "Kepemilikan Rumah": ["Bebas Sewa / Menumpang","Kontrak / Sewa","Milik Sendiri","Rumah Dinas"],
+        "Sumber Listrik": ["Tidak Ada Listrik","Menumpang (Sambungan dari pihak lain)","Genset / Mandiri","PLN"],
+        "Luas Tanah": ["Tidak Memiliki Tanah (0 M2)","Sangat Sempit / Padat (< 50 M2)","Sederhana / Standar Subsidi (50-100 M2)","Menengah Luas (101-200 M2)","Sangat Luas (> 200 M2)"],
+        "Luas Bangunan": ["Sangat Sempit / Hunian Darurat (< 21 M2)","Kecil / Standar MBR (21 - 36 M2)","Sederhana Menengah (37-60 M2)","Menengah Luas (61-100 M2)","Besar (> 100 M2)"],
+        "Sumber Air": ["Mata Air","Sungai / Danau / Waduk","Air Hujan","Sumur Gali Terlindung","Sumur Gali Tidak Terlindung","Sumur Bor / Pompa Listrik","Air Isi Ulang (Depot)","Air Kemasan Bermerek","Leding / PDAM"],
+        "MCK": ["Berbagi Pakai","Kepemilikan Sendiri Diluar","Kepemilikan Sendiri Didalam"],
+        "Prestasi Siswa": ["Tingkat Nasional","Tingkat Provinsi","Tingkat Kabupaten/Kota","Tingkat Sekolah","Tidak Ada Prestasi"],
+        "Jumlah Tanggungan": [">6","5","4","3","2","1"],
+        "Penghasilan Ayah": ["Tidak Berpenghasilan","< Rp 1.000.000 / bulan","Rp 1.000.000 – Rp 2.500.000 / bulan","Rp 2.500.001 – Rp 4.000.000 / bulan","> Rp 4.000.000 / bulan"],
+        "Penghasilan Ibu": ["Tidak Berpenghasilan","< Rp 1.000.000 / bulan","Rp 1.000.000 – Rp 2.500.000 / bulan","Rp 2.500.001 – Rp 4.000.000 / bulan","> Rp 4.000.000 / bulan"],
+        "Pilihan Prodi 1": ["Informatika","Sistem Informasi","Manajemen","Akuntansi","Bisnis Digital"]
+    }
+}
