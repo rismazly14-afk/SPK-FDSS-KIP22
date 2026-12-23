@@ -1,6 +1,6 @@
 # Laporan Evaluasi & Rekomendasi UAS — SPK KIP-Kuliah Universitas Lembah Dempo (FDSS)
-**Mahasiswa:** ISI NAMA  
-**NIM:** ISI_NIM  
+**Mahasiswa:** RISMASARI
+**NIM:** 2431024  
 **Mata kuliah:** Sistem Pendukung Keputusan (MPP215205) • 3 SKS  
 **Dosen pengampu:** Idi Hermansyah, S.Kom., M.Kom  
 **Tanggal laporan:** 22-12-2026  
