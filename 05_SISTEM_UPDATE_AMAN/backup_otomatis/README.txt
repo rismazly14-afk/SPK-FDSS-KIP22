@@ -1,0 +1,1 @@
+Folder backup otomatis rules_config.json. File backup dibuat otomatis oleh Portal Administrator sebelum aturan diubah.
