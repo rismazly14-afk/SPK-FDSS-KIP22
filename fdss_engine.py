@@ -37,7 +37,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RULES_PATH = os.path.join(BASE_DIR, "rules_config.json")
 BACKUP_DIR = os.path.join(BASE_DIR, "05_SISTEM_UPDATE_AMAN", "backup_otomatis")
 DOC_DIR = os.path.join(BASE_DIR, "dokumen_pendaftar")
-DB_FILE = os.environ.get("KIP_DB_FILE", os.path.join(BASE_DIR, "data_kip_persisten.db"))
+DB_FILE = os.environ.get("KIP_DB_FILE", os.path.join(BASE_DIR, "data_kip_150.db"))
 
 KOL_JARAK = "Jarak Pusat Kota (KM)"
 UNKNOWN_TOKENS = {"", "nan", "none", "null", "n/a", "na", "tidak diketahui"}
@@ -1041,11 +1041,11 @@ def dampak_perubahan_aturan(df_bersih: pd.DataFrame, cfg_lama: dict, cfg_baru: d
             "rho": rho, "irisan_top10": len(top_l & top_b), "pergerakan": v.reindex(v["Geser"].abs().sort_values(ascending=False).index).head(8)}
 
 
-def seed_database_jika_kosong(conn, cfg: dict, n: int = 120):
+def seed_database_jika_kosong(conn, cfg: dict, n: int = 150):
     """Isi database demo (data simulasi) bila kosong, agar deploy Streamlit langsung berfungsi."""
     init_database(conn)
     if conn.execute("SELECT COUNT(*) FROM calon_pendaftar").fetchone()[0] == 0:
-        bersih, _ = bersihkan_data(generate_dataset(n), cfg)
+        bersih, _ = bersihkan_data(generate_dataset(n, kotor=True), cfg)  # sama persis dengan dataset di notebook/laporan
         for i, (_, r) in enumerate(bersih.iterrows()):
             simpan_pendaftar(conn, r.to_dict(), "Terverifikasi" if i < 40 else "Menunggu Verifikasi")
             conn.execute("UPDATE calon_pendaftar SET catatan_operator=? WHERE no_pendaftaran=?",
